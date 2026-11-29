@@ -29,7 +29,7 @@ X_train_scaled = scaler.fit_transform(X_train)
 X_test_scaled = scaler.transform(X_test)
 
 # 4 Latih model Perceptron
-model = Perceptron(max_iter=1000, random_state=42)
+model = Perceptron(max_iter=100, random_state=42)
 model.fit(X_train_scaled, y_train)
 
 # 5 Uji model dan hitung akurasi
