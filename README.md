@@ -22,10 +22,11 @@ Pengujian pada 262 data uji menghasilkan performa sebagai berikut:
 
 | Metrik | Standar (0) | Premium (1) | Rata-rata (Weighted) |
 | :--- | :---: | :---: | :---: |
-| **Precision** | 0.88 | 0.90 | 0.89 |
-| **Recall** | 0.90 | 0.88 | 0.89 |
-| **F1-Score** | 0.89 | 0.89 | 0.89 |
-| **Akurasi Total** | — | — | **88,93%** |
+| **Precision** | 0.93 | 0.91 | 0.92 |
+| **Recall** | 0.91 | 0.94 | 0.92 |
+| **F1-Score** | 0.92 | 0.93 | 0.92 |
+| **Akurasi Data Latih (Train)** | — | — | **92,84%** |
+| **Akurasi Data Uji (Test)** | — | — | **92,37%** |
 
 <img src="confusion_matrix.png" alt="Confusion Matrix Perceptron" width="450">
 

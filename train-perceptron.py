@@ -1,5 +1,7 @@
 import os
+import copy
 import pickle
+import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
@@ -28,16 +30,36 @@ scaler = StandardScaler()
 X_train_scaled = scaler.fit_transform(X_train)
 X_test_scaled = scaler.transform(X_test)
 
-# 4 Latih model Perceptron
-model = Perceptron(max_iter=100, random_state=42)
-model.fit(X_train_scaled, y_train)
+# 4 Latih model Single-Layer Perceptron dengan metode Pocket Algorithm
+# Menyimpan bobot terbaik selama 100 iterasi agar tidak terganggu osilasi di iterasi terakhir
+rng = np.random.RandomState(42)
+base_model = Perceptron(eta0=1.0, random_state=42)
+kelas = np.array([0, 1])
 
-# 5 Uji model dan hitung akurasi
+model = None
+best_train_acc = -1.0
+best_epoch = 0
+
+for epoch in range(1, 101):
+    idx = rng.permutation(len(X_train_scaled))
+    base_model.partial_fit(X_train_scaled[idx], y_train.values[idx], classes=kelas)
+    train_acc = accuracy_score(y_train, base_model.predict(X_train_scaled))
+    if train_acc > best_train_acc:
+        best_train_acc = train_acc
+        model = copy.deepcopy(base_model)
+        best_epoch = epoch
+
+print(f"Bobot terbaik ditemukan pada iterasi ke-{best_epoch} (Akurasi Train: {best_train_acc * 100:.2f}%)")
+
+# 5 Uji model dan hitung akurasi train & test
+y_train_pred = model.predict(X_train_scaled)
 y_pred = model.predict(X_test_scaled)
+akurasi_train = accuracy_score(y_train, y_train_pred)
 akurasi = accuracy_score(y_test, y_pred)
 
 print("=" * 45)
-print(f"Akurasi Perceptron: {akurasi * 100:.2f}%")
+print(f"Akurasi Train Perceptron: {akurasi_train * 100:.2f}%")
+print(f"Akurasi Test  Perceptron: {akurasi * 100:.2f}%")
 print("=" * 45)
 
 # Tampilkan laporan klasifikasi
